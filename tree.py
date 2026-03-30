@@ -24,3 +24,12 @@ def update(prev,l,r,pos):
     else:
         node.right=update(prev.right,mid+1,r,pos)
     return node
+def query(u,v,l,r,k):
+    if l==r:
+        return 1
+    mid=(l+r)//2
+    cnt=v.left.sum-u.left.sum
+    if k<=cnt:
+        return query(u.left,v.left,l,mid,k)
+    else:
+        return query(u.right,v.right,mid+1,r,k-cnt)
