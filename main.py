@@ -1,5 +1,16 @@
 from utils import discretize
-arr=[5,4,1,3,2]
-new_arr,mapping=discretize(arr)
-print("The former one",arr)
-print("Discretize one",new_arr)
+from tree import build,update,query
+n,q=map(int,input().split())
+arr=[0]+list(map(int,input().split()))
+disc_arr,mapping,reverse_mapping=discretize(arr[1:])
+arr=[0]+disc_arr
+m=len(mapping)
+m=len(mapping)
+roots=[None]*(n+1)
+roots[0]=build(1,m)
+for i in range(1,n+1):
+    roots[i]=update(roots[i-1],1,m,arr[i])
+for _ in range(q):
+    l,r,k=map(int,input().split())
+    idx=query(roots[l-1],roots[r],1,m,k)
+    print(reverse_mapping[idx])
