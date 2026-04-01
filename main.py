@@ -5,7 +5,6 @@ arr=[0]+list(map(int,input().split()))
 disc_arr,mapping,reverse_mapping=discretize(arr[1:])
 arr=[0]+disc_arr
 m=len(mapping)
-m=len(mapping)
 roots=[None]*(n+1)
 roots[0]=build(1,m)
 for i in range(1,n+1):

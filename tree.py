@@ -12,10 +12,7 @@ def build(l,r):
     node.right=build(mid+1,r)
     return node
 def update(prev,l,r,pos):
-    node=Node()
-    node.left=prev.left
-    node.right=prev.right
-    node.sum=prev.sum+1
+    node=Node(prev.left,prev.right,prev.sum+1)
     if l==r:
         return node
     mid=(l+r)//2
