@@ -13,7 +13,17 @@ def main():
     for i in range(1,n+1):
         roots[i]=update(roots[i-1],1,max_val,arr[i])
     for _ in range(q):
-        l,r,k=map(int,input().split())
+        try:
+            l,r,k=map(int,input().split())
+        except:
+            print("Invalid input format!")
+            continue
+        if l<1 or r>n or l>r:
+            print("Error:Query interval out of bounds!")
+            continue
+        if k<1 or k>r-l+1:
+            print("Error:k value is invalid!")
+            continue
         idx=query(roots[l-1],roots[r],1,max_val,k)
         print(reverse_mapping[idx])
 if __name__ == "__main__":
