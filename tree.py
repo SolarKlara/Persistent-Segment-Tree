@@ -26,7 +26,7 @@ def update(prev,l,r,pos):
     return node
 def query(u,v,l,r,k):
     if l==r:
-        return 1
+        return l
     mid=(l+r)//2
     cnt=v.left.sum-u.left.sum
     if k<=cnt:
