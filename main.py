@@ -8,7 +8,7 @@ def main():
             line=input().strip()
             if not line:
                 continue
-            nq=map(int,line.split())
+            n,q=map(int,line.split())
         except:
             print("\nEnd of input. Program exited.")
             break
