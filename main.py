@@ -3,12 +3,19 @@ from utils import discretize
 from tree import build,update,query
 
 def main():
-    #Global statistics variables(Batch 4)
+    data=[]
+    print("Please iput the data, enter the -1 to stop the input")
+    for line in sys.stdin:
+        line=line.strip()
+        if not line:
+            continue
+        if line=='-1':
+            break
+        data.extend(line.split())
+    ptr=0
     total_queries=0
     valid_queries=0
     invalid_queries=0
-    data=sys.stdin.read().split()
-    ptr=0
     #Batch3: Support multiple test cases in a loop
     while ptr<len(data):
         n=int(data[ptr])
@@ -26,20 +33,15 @@ def main():
         #Process all queries
         for _ in range(q):
             total_queries+=1
-            try:
-                l,r,k=map(int,input().split())
-            except:
-                invalid_queries+=1
-                print("Invalid input format!")
-                continue
-            #Batch2: Full input validation
+            l=int(data[ptr])
+            r=int(data[ptr+1])
+            k=int(data[ptr+2])
+            ptr+=3
             if l<1 or r>n or l>r:
                 invalid_queries+=1
-                print("Error:Query interval out of bounds!")
                 continue
             if k<1 or k>r-l+1:
                 invalid_queries+=1
-                print("Error:k value is invalid!")
                 continue
             #Core query logic
             res_idx=query(roots[l-1],roots[r],1,max_val,k)
