@@ -17,7 +17,7 @@ def main():
             n,q=map(int,line.split())
         except EOFError:
             #Print final statistics before exit(Batch 4)
-            print("\n===== Query Statustics =====")
+            print("\n===== Query Statistics =====")
             print(f"Total queries:{total_queries}")
             print(f"Valid queries:{valid_queries}")
             print(f"Invalid queries:{invalid_queries}")
@@ -25,7 +25,7 @@ def main():
             print("\nEnd of input. Program exited.")
             break
         arr=[0]+list(map(int,input().split()))
-        #Batch5: Data discretiazation to compress value range
+        #Batch5: Data discretization to compress value range
         disc_arr,mapping,reverse_mapping=discretize(arr[1:])
         arr=[0]+disc_arr
         max_val=len(mapping)
@@ -41,19 +41,22 @@ def main():
             try:
                 l,r,k=map(int,input().split())
             except:
+                invalid_queries+=1
                 print("Invalid input format!")
                 continue
             #Batch2: Full input validation
             if l<1 or r>n or l>r:
+                invalid_queries+=1
                 print("Error:Query interval out of bounds!")
                 continue
             if k<1 or k>r-l+1:
+                invalid_queries+=1
                 print("Error:k value is invalid!")
                 continue
             #Core query logic
             res_idx=query(roots[l-1],roots[r],1,max_val,k)
             ans=reverse_mapping[res_idx]
             valid_queries+=1
-            print(f"[Valid] Query [{l},{r}] k={k}=> Result:{ans}")
+            print(f"[Valid] Query [{l},{r}] k={k} => Result:{ans}")
 if __name__ == "__main__":
     main()
