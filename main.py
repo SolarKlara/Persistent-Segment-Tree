@@ -8,8 +8,10 @@ def main():
         data=[]
         print("=====可持久化线段树交互系统=====")
         print("先输入数组大小数 空格后输入要测试的用例数量")
+        print("在结束了用例的输入后 写下-1来进行结果输出")
         print("如果输入错误 写入“restart”以便重新开始")
         print("如果想退出这个程序 请输入'exit'")
+        valid_input=True
         for line in sys.stdin:
             line=line.strip()
             if not line:
@@ -17,7 +19,7 @@ def main():
             if line=='-1':
                 break
             if line.lower()=="restart":
-                data=[]
+                valid_input=False
                 break
             if line.lower()=="exit":
                 print("Program out")
@@ -30,6 +32,8 @@ def main():
             except ValueError:
                 print(f"Warning:Invalid number")
                 continue
+        if not valid_input:
+            continue
         ptr=0
         total_queries=0
         valid_queries=0
