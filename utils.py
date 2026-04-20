@@ -1,4 +1,4 @@
-def discretize(arr):#去重 排序
+def discretize(arr):#去重 排序 离散化
     sorted_arr=sorted(set(arr))#O(n log n)
     mapping={v:i+1 for i,v in enumerate(sorted_arr)}
     reverse_mapping={i+1:v for i,v in enumerate(sorted_arr)}

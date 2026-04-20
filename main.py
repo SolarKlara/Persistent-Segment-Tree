@@ -66,8 +66,10 @@ def main():
             #Core query logic
             res_idx=query(roots[l-1],roots[r],1,max_val,k)
             ans=reverse_mapping[res_idx]
+            query_path=trace_path(1,max_val,res_idx)
+            path_info=f",Query path:{query_path}"
             valid_queries+=1
-            print(f"[Valid] Query [{l},{r}] k={k} => Result:{ans}")
+            print(f"[Valid] Query [{l},{r}] k={k} => Result:{ans}{path_info}")
 
     #展示离散化过程
     print('\n=====Discretization=====')
