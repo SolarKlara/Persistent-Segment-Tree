@@ -1,7 +1,6 @@
 import sys
-from utils import discretize
-from utils import trace_path
-from tree import build,update,query
+from utils import discretize,trace_path,get_last_occurance
+from tree import build,update,query,query_unique_count
 
 def main():
     data=[]
@@ -12,16 +11,30 @@ def main():
             continue
         if line=='-1':
             break
-        data.extend(line.split())
+        try:
+            temp=list(map(str,line.split()))
+            for t in temp:
+                int (t)
+            data.extend(temp)
+        except ValueError:
+            print(f"Warning:Invalid number")
+            continue
     ptr=0
     total_queries=0
     valid_queries=0
     invalid_queries=0
     #Batch3: Support multiple test cases in a loop
     while ptr<len(data):
-        n=int(data[ptr])
-        q=int(data[ptr+1])
+        try:
+            n=int(data[ptr])
+            q=int(data[ptr+1])
+        except(IndexError,ValueError):
+            print("Warning:Invalid test case!")
+            break
         ptr+=2
+        if ptr+n>len(data):
+            print("Warning:Insufficient data")
+            break
         arr=[0]+list(map(int,data[ptr:ptr+n]))
         ptr+=n
         disc_arr,mapping,reverse_mapping=discretize(arr[1:])
@@ -34,9 +47,15 @@ def main():
         #Process all queries
         for _ in range(q):
             total_queries+=1
-            l=int(data[ptr])
-            r=int(data[ptr+1])
-            k=int(data[ptr+2])
+            try:
+                l=int(data[ptr])
+                r=int(data[ptr+1])
+                k=int(data[ptr+2])
+            except (IndexError,ValueError):
+                invalid_queries+=1
+                ptr=min(ptr+3,len(data))
+                print(f"Warning:Invalid query params!")
+                continue
             ptr+=3
             if l<1 or r>n or l>r:
                 invalid_queries+=1
@@ -52,14 +71,15 @@ def main():
 
     #展示离散化过程
     print('\n=====Discretization=====')
-    print("Original array:",arr[1:])
-    print("Compressed array:",disc_arr)
-    print("Mapping(value->rank):",mapping)
+    print("Original array:",arr[1:] if 'arr' in locals() else "N/A")
+    print("Compressed array:",disc_arr if 'disc_arr' in locals() else "N/A")
+    print("Mapping(value->rank):",mapping if 'mapping' in locals() else "N/A")
     print("==========================\n")
     #打印版本演化
-    print("=====Version Building=====")
-    for i in range(1,n+1):
-        print(f"Version {i}：Insert {reverse_mapping[arr[i]]}")
+    if 'n' in locals() and 'arr' in locals() and 'reverse_mapping' in locals():
+        print("=====Version Building=====")
+        for i in range(1,n+1):
+            print(f"Version {i}：Insert {reverse_mapping[arr[i]]}")
     #记录路径
     path=trace_path(1,max_val,arr[i])
     print(f"Update path:{path}")
