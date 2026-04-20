@@ -1,5 +1,6 @@
 import sys
 from utils import discretize
+from utils import trace_path
 from tree import build,update,query
 
 def main():
@@ -48,6 +49,20 @@ def main():
             ans=reverse_mapping[res_idx]
             valid_queries+=1
             print(f"[Valid] Query [{l},{r}] k={k} => Result:{ans}")
+
+    #展示离散化过程
+    print('\n=====Discretization=====')
+    print("Original array:",arr[1:])
+    print("Compressed array:",disc_arr)
+    print("Mapping(value->rank):",mapping)
+    print("==========================\n")
+    #打印版本演化
+    print("=====Version Building=====")
+    for i in range(1,n+1):
+        print(f"Version {i}：Insert {reverse_mapping[arr[i]]}")
+    #记录路径
+    path=trace_path(1,max_val,arr[i])
+    print(f"Update path:{path}")
     print("\n===== Query Statistics =====")
     print(f"Total queries:{total_queries}")
     print(f"Valid queries:{valid_queries}")
