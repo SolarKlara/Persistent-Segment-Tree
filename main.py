@@ -3,6 +3,7 @@ from utils import discretize,trace_path,get_last_occurance
 from tree import build,update,query,query_unique_count
 
 def main():
+    #在这里外壳套入循环 方便交互
     while True:
 
         data=[]
@@ -50,6 +51,7 @@ def main():
             if ptr+n>len(data):
                 print("Warning:Insufficient data")
                 break
+            #输入 离散 映射 建树 更新
             arr=[0]+list(map(int,data[ptr:ptr+n]))
             ptr+=n
             disc_arr,mapping,reverse_mapping=discretize(arr[1:])
@@ -59,7 +61,7 @@ def main():
             roots[0]=build(1,max_val)
             for i in range(1,n+1):
                 roots[i]=update(roots[i-1],1,max_val,arr[i])
-            #Process all queries
+            #对全部查询进行回应
             for _ in range(q):
                 total_queries+=1
                 try:
@@ -78,7 +80,7 @@ def main():
                 if k<1 or k>r-l+1:
                     invalid_queries+=1
                     continue
-                #Core query logic
+                #核心查询逻辑
                 res_idx=query(roots[l-1],roots[r],1,max_val,k)
                 ans=reverse_mapping[res_idx]
                 query_path=trace_path(1,max_val,res_idx)
