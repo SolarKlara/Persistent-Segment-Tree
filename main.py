@@ -1,6 +1,6 @@
 import sys
 from utils import discretize,trace_path,get_last_occurance
-from tree import build,update,query,query_unique_count
+from tree import build,update,query,query_sum
 
 def main():
     #在这里外壳套入循环 方便交互
@@ -60,8 +60,25 @@ def main():
             roots=[None]*(n+1)
             roots[0]=build(1,max_val)
             for i in range(1,n+1):
-                roots[i]=update(roots[i-1],1,max_val,arr[i])
-            #对全部查询进行回应
+                roots[i]=update(roots[i-1],1,max_val,arr[i],1)
+            # ===== 新增：区间去重主席树 =====
+            unique_roots=[None]*(n+1)
+            unique_roots[0]=build(1,n)  # 注意：这里是位置范围！
+
+            last_pos={}
+
+            for i in range(1,n+1):
+                root=unique_roots[i-1]
+
+                if arr[i] in last_pos:
+                    # 删除旧位置的贡献
+                    root=update(root,1,n,last_pos[arr[i]],-1)
+                # 当前作为新代表
+                root=update(root,1,n,i,+1)
+
+                unique_roots[i]=root
+                last_pos[arr[i]]=i
+                 #对全部查询进行回应
             for _ in range(q):
                 total_queries+=1
                 try:
@@ -77,17 +94,21 @@ def main():
                 if l<1 or r>n or l>r:
                     invalid_queries+=1
                     continue
-                if k<1 or k>r-l+1:
+                if k!=-1 and (k<1 or k>r-l+1):
                     invalid_queries+=1
                     continue
                 #核心查询逻辑
-                res_idx=query(roots[l-1],roots[r],1,max_val,k)
-                ans=reverse_mapping[res_idx]
-                query_path=trace_path(1,max_val,res_idx)
-                path_info=f",Query path:{query_path}"
-                valid_queries+=1
-                print(f"[Valid] Query [{l},{r}] k={k} => Result:{ans}{path_info}")
-
+                if k == -1:
+                    ans = query_sum(unique_roots[r],1,n,l,r)
+                    valid_queries+=1
+                    print(f"[Unique] Query [{l},{r}] => Result:{ans}")
+                else:
+                    res_idx=query(roots[l-1],roots[r],1,max_val,k)
+                    ans=reverse_mapping[res_idx]
+                    query_path=trace_path(1,max_val,res_idx)
+                    path_info=f",Query path:{query_path}"
+                    valid_queries+=1
+                    print(f"[Valid] Query [{l},{r}] k={k} => Result:{ans}{path_info}")
         #展示离散化过程
         print('\n=====Discretization=====')
         print("Original array:",arr[1:] if 'arr' in locals() else "N/A")
@@ -98,10 +119,9 @@ def main():
         if 'n' in locals() and 'arr' in locals() and 'reverse_mapping' in locals():
             print("=====Version Building=====")
             for i in range(1,n+1):
-                print(f"Version {i}：Insert {reverse_mapping[arr[i]]}")
-        #记录路径
-        path=trace_path(1,max_val,arr[i])
-        print(f"Update path:{path}")
+                val=reverse_mapping[arr[i]]
+                path=trace_path(1,max_val,arr[i])
+                print(f"Version {i}：Insert {val},Update path:{path}")
         print("\n===== Query Statistics =====")
         print(f"Total queries:{total_queries}")
         print(f"Valid queries:{valid_queries}")
