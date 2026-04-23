@@ -4,6 +4,7 @@ from tree import build,update,query,query_sum
 
 def main():
     #在这里外壳套入循环 方便交互
+    #交互层
     while True:
         data=[]
         print("=====可持久化线段树交互系统=====")
@@ -34,6 +35,7 @@ def main():
                 continue
         if not valid_input:
             continue
+    #数据预处理层
         ptr=0
         total_queries=0
         valid_queries=0
@@ -56,13 +58,14 @@ def main():
             disc_arr,mapping,reverse_mapping=discretize(arr[1:])#离散化
             arr=[0]+disc_arr
             max_val=len(mapping)
+            #普通可持久化主席树
             roots=[None]*(n+1)
             roots[0]=build(1,max_val)
             for i in range(1,n+1):
                 roots[i]=update(roots[i-1],1,max_val,arr[i],1)
             #区间去重主席树
             unique_roots=[None]*(n+1)
-            unique_roots[0]=build(1,n)#这里是位置范围
+            unique_roots[0]=build(1,n)#位置范围
             last_pos={}
 
             for i in range(1,n+1):
@@ -74,7 +77,7 @@ def main():
                 root=update(root,1,n,i,+1)
                 unique_roots[i]=root
                 last_pos[arr[i]]=i
-                #对全部查询进行回应
+    #查询处理层
             for _ in range(q):
                 total_queries+=1
                 try:
@@ -105,13 +108,12 @@ def main():
                     path_info=f",Query path:{query_path}"
                     valid_queries+=1
                     print(f"[Valid] Query [{l},{r}] k={k} => Result:{ans}{path_info}")
-        #交互展示离散化过程
+    #交互结果展示可视化层
         print('\n=====Discretization=====')
         print("Original array:",arr[1:] if 'arr' in locals() else "N/A")
         print("Compressed array:",disc_arr if 'disc_arr' in locals() else "N/A")
         print("Mapping(value->rank):",mapping if 'mapping' in locals() else "N/A")
         print("==========================\n")
-        #打印版本演化
         if 'n' in locals() and 'arr' in locals() and 'reverse_mapping' in locals():
             print("=====Version Building=====")
             for i in range(1,n+1):
