@@ -53,7 +53,7 @@ def main():
             #输入 离散 映射 建树 更新
             arr=[0]+list(map(int,data[ptr:ptr+n]))
             ptr+=n
-            disc_arr,mapping,reverse_mapping=discretize(arr[1:])
+            disc_arr,mapping,reverse_mapping=discretize(arr[1:])#离散化
             arr=[0]+disc_arr
             max_val=len(mapping)
             roots=[None]*(n+1)
