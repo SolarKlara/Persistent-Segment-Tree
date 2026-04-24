@@ -1,17 +1,19 @@
 import sys
-from utils import discretize,trace_path,get_last_occurance
+from utils import discretize,trace_path
 from tree import build,update,query,query_sum
 
 def main():
     #外壳套入循环 支持循环互动
     #交互层
     while True:
-        data=[]
         print("=====可持久化线段树交互系统=====")
         print("先输入数组大小数 空格后输入要测试的用例数量")
+        print("每个查询固定在行内输入空格隔开的三个数字")
+        print("若要查询区间第k小 输入三位数字l、r、k;若要查询区间去重元素个数 输入区间l、r之后输入-1补齐第三位")
         print("在结束了用例的输入后 写下-1来进行结果输出")
         print("如果输入错误 写入“restart”以便重新开始")
         print("如果想退出这个程序 请输入'exit'")
+        data=[]
         valid_input=True
         for line in sys.stdin:
             line=line.strip()
@@ -26,7 +28,7 @@ def main():
                 print("Program out")
                 return
             try:
-                temp=list(map(str,line.split()))
+                temp=line.split()
                 for t in temp:
                     int (t)
                 data.extend(temp)
@@ -52,13 +54,12 @@ def main():
             if ptr+n>len(data):
                 print("Warning:Insufficient data")
                 break
-            #输入
             arr=[0]+list(map(int,data[ptr:ptr+n]))
             ptr+=n
             disc_arr,mapping,reverse_mapping=discretize(arr[1:])#离散化
             arr=[0]+disc_arr
             max_val=len(mapping)
-            #普通可持久化主席树
+            #普通可持久化主席树 
             roots=[None]*(n+1)
             roots[0]=build(1,max_val)
             for i in range(1,n+1):
@@ -66,14 +67,11 @@ def main():
             #区间去重主席树(正序)
             unique_roots=[None]*(n+1)
             unique_roots[0]=build(1,n)
-            last_pos={}#哈希表字典
-
+            last_pos={}
             for i in range(1,n+1):
                 root=unique_roots[i-1]
                 if arr[i] in last_pos:
-                    #删除旧位置
                     root=update(root,1,n,last_pos[arr[i]],-1)
-                #当前新代表
                 root=update(root,1,n,i,+1)
                 unique_roots[i]=root
                 last_pos[arr[i]]=i
@@ -86,7 +84,7 @@ def main():
                     k=int(data[ptr+2])
                 except (IndexError,ValueError):
                     invalid_queries+=1
-                    ptr=min(ptr+3,len(data))
+                    ptr+=3
                     print(f"Warning:Invalid query params!")
                     continue
                 ptr+=3
@@ -96,12 +94,11 @@ def main():
                 if k!=-1 and (k<1 or k>r-l+1):
                     invalid_queries+=1
                     continue
-                #核心查询逻辑
-                if k == -1:
+                if k == -1:#查询区间去重元素
                     ans = query_sum(unique_roots[r],1,n,l,r)
                     valid_queries+=1
                     print(f"[Unique] Query [{l},{r}] => Result:{ans}")
-                else:
+                else:#查询第k小
                     res_idx=query(roots[l-1],roots[r],1,max_val,k)
                     ans=reverse_mapping[res_idx]
                     query_path=trace_path(1,max_val,res_idx)
@@ -113,14 +110,15 @@ def main():
         print("Original array:",arr[1:] if 'arr' in locals() else "N/A")
         print("Compressed array:",disc_arr if 'disc_arr' in locals() else "N/A")
         print("Mapping(value->rank):",mapping if 'mapping' in locals() else "N/A")
-        print("==========================\n")
+        print("=========================\n")
         if 'n' in locals() and 'arr' in locals() and 'reverse_mapping' in locals():
             print("=====Version Building=====")
             for i in range(1,n+1):
                 val=reverse_mapping[arr[i]]
                 path=trace_path(1,max_val,arr[i])
                 print(f"Version {i}：Insert {val},Update path:{path}")
-        print("\n===== Query Statistics =====")
+            print("==========================\n")
+        print("=====Query Statistics=====")
         print(f"Total queries:{total_queries}")
         print(f"Valid queries:{valid_queries}")
         print(f"Invalid queries:{invalid_queries}")
