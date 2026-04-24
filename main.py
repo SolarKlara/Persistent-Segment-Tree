@@ -52,7 +52,7 @@ def main():
             if ptr+n>len(data):
                 print("Warning:Insufficient data")
                 break
-            #输入 离散 映射 建树 更新
+            #输入
             arr=[0]+list(map(int,data[ptr:ptr+n]))
             ptr+=n
             disc_arr,mapping,reverse_mapping=discretize(arr[1:])#离散化
@@ -63,17 +63,17 @@ def main():
             roots[0]=build(1,max_val)
             for i in range(1,n+1):
                 roots[i]=update(roots[i-1],1,max_val,arr[i],1)
-            #区间去重主席树
+            #区间去重主席树(正序)
             unique_roots=[None]*(n+1)
-            unique_roots[0]=build(1,n)#位置范围
-            last_pos={}
+            unique_roots[0]=build(1,n)
+            last_pos={}#哈希表字典
 
             for i in range(1,n+1):
                 root=unique_roots[i-1]
                 if arr[i] in last_pos:
-                    #删除旧位置的贡献
+                    #删除旧位置
                     root=update(root,1,n,last_pos[arr[i]],-1)
-                #当前作为新代表
+                #当前新代表
                 root=update(root,1,n,i,+1)
                 unique_roots[i]=root
                 last_pos[arr[i]]=i
