@@ -3,7 +3,7 @@ from utils import discretize,trace_path,get_last_occurance
 from tree import build,update,query,query_sum
 
 def main():
-    #在这里外壳套入循环 方便交互
+    #外壳套入循环 支持循环互动
     #交互层
     while True:
         data=[]
