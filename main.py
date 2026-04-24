@@ -1,6 +1,7 @@
 import sys
 from utils import discretize,trace_path
 from tree import build,update,query,query_sum
+sys.setrecursionlimit(100000)
 
 def main():
     #外壳套入循环 支持循环互动
